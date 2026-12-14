@@ -1,6 +1,6 @@
 # Accelerated Logconcave Sampling
 
-Initial research drafts on accelerated sampling with subpolynomial dimension dependence.
+Research drafts on accelerated log-concave sampling, with a Lean formalization of the warm-start results.
 
 **The manuscript content is AI-generated.** These initial drafts combine OpenAI’s released work with our existing ongoing research and ideas; improved understanding and exposition are in preparation.
 
@@ -8,15 +8,13 @@ Initial research drafts on accelerated sampling with subpolynomial dimension dep
 
 ## Manuscripts
 
-### 1. Cold accelerated sampling with subpolynomial dimension dependence
+### 1. Cold-start sampling with square-root condition-number dependence
 
 [Read the PDF](manuscripts/cold-start.pdf)
 
-For each fixed $\eta>0$, this draft gives an every-execution query bound of $C_\eta\kappa^{2/3}d^\eta$ at total variation accuracy $1/10$ for a $C^2$ strongly convex potential with supplied positive lower and upper Hessian bounds. Here $d$ is the dimension and $\kappa$ is the ratio of those bounds.
+The revised 82-page manuscript proposes an every-execution bound of $C_{\nu,\varepsilon}\sqrt{\kappa}\,d^\nu$ original-gradient queries for forward KL error at most $\varepsilon$. It applies to $C^2$ strongly convex potentials with supplied positive lower and upper Hessian bounds and a known minimizer. For each fixed $0<\nu<1$ and $0<\varepsilon\le 1/4$, the bound is uniform in dimension $d$ and condition number $\kappa$, with no relation required between them.
 
-The oracle model counts original gradients and exact positive-scalar proximal queries. At most one proximal query is used, in initialization. With a supplied point satisfying $\|\nabla V(x_{\rm ref})\|\le\sqrt{\alpha d}$, where $\alpha$ is the supplied lower Hessian bound, the algorithm uses gradients alone for every condition number. The draft also states an arbitrary-accuracy consequence with separately chosen positive powers of dimension and inverse accuracy.
-
-The manuscript has 73 pages. Its large-condition-number branch uses standard BPS with windowed thinning.
+The algorithm starts from an isotropic Gaussian centered at the minimizer and uses only gradients in the exact-real oracle model; it does not call a proximal or Hessian oracle. Section 15 gives the additional cost when only an initial point is supplied. The constants may depend on accuracy and the fixed exponent. The proposed proof is under review, and its Lean formalization is in progress.
 
 ### 2. Warm-start sampling with square-root condition-number dependence
 
@@ -24,7 +22,7 @@ The manuscript has 73 pages. Its large-condition-number branch uses standard BPS
 
 For each fixed $\eta>0$, fixed total variation accuracy, and a supplied polynomial squared-$L^2$ warmness bound, this draft gives an every-execution bound of $C\sqrt{\kappa}\,d^\eta$ original-gradient queries. The result assumes sufficiently large dimension and $1\le\kappa\le d^{100}$; the constants and dimension threshold depend on the fixed accuracy, exponent, and warmness bound.
 
-The warm input is supplied, and its preparation is not counted. This manuscript does not supply a general cold-start $\sqrt{\kappa}\,d^\eta$ theorem. The precise input spaces, curvature normalization, and initialization options are stated in the main theorem and its corollary.
+The warm input is supplied, and its preparation is not counted. This warm-start result does not cover cold initialization. The precise input spaces, curvature normalization, and initialization options are stated in the main theorem and its corollary.
 
 The revised manuscript has 46 pages. It uses a Gaussian conditional probability flow with retained momentum, a kinetic heat cycle, recursive conditional-mean evaluation and simultaneous affine iteration.
 
@@ -52,6 +50,7 @@ The manuscripts retain their citations and attribution for earlier work. In part
 - Sinho Chewi, Department of Statistics and Data Science, Yale University. Email: [sinho.chewi@yale.edu](mailto:sinho.chewi@yale.edu).
 - Yunbum Kook, University of Michigan. Email: [ybkook@umich.edu](mailto:ybkook@umich.edu).
 - Jianfeng Lu, Department of Mathematics, Duke University. Email: [jianfeng@math.duke.edu](mailto:jianfeng@math.duke.edu).
+- Yinchen Luo.
 - Matthew S. Zhang, Department of Mathematics, MIT. Email: [shuns436@mit.edu](mailto:shuns436@mit.edu).
 
 ## Feedback

@@ -1,3 +1,11 @@
+# Revised cold-start manuscript
+
+This update replaces the cold-start PDF with the 82-page forward-KL draft being formalized. It proposes an every-execution $C_{\nu,\varepsilon}\sqrt{\kappa}\,d^\nu$ original-gradient query bound from a known minimizer, with no relation required between $d$ and $\kappa$. This is an exact-real query bound; the cold-start Lean formalization is not complete.
+
+The warm-start manuscript and its Lean formalization are unchanged. Earlier release notes below describe the versions available at the time.
+
+---
+
 # Revised warm-start manuscript and Lean formalization
 
 This update publishes the revised 46-page warm-start manuscript together with its Lean formalization of Theorem 1.1 and Corollary 1.2. The manuscript's Theorem 1.3 is outside the formalized scope. The source includes pinned build configuration, theorem correspondence and third-party notices.
@@ -14,7 +22,7 @@ This release collects two initial research drafts on accelerated sampling with s
 
 ## Read the manuscripts
 
-- **Cold accelerated sampling with subpolynomial dimension dependence:** [Read the PDF](https://github.com/jianfenglu/accelerated-logconcave-sampling/blob/main/manuscripts/cold-start.pdf)
+- **Cold accelerated sampling with subpolynomial dimension dependence:** [Read the PDF](https://github.com/jianfenglu/accelerated-logconcave-sampling/blob/813156c7adf771467478c992394f1f9c08e40073/manuscripts/cold-start.pdf)
 - **Warm-start sampling with square-root condition-number dependence:** [Read the PDF](https://github.com/jianfenglu/accelerated-logconcave-sampling/blob/main/manuscripts/warm-start.pdf)
 
 ## Results in brief

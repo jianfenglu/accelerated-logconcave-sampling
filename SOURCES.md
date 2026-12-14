@@ -2,13 +2,14 @@
 
 This repository contains two research manuscripts in PDF format and the warm-start Lean formalization. Their precise theorem statements, assumptions, and source attributions are given in the PDFs.
 
-## Cold accelerated sampling
+## Cold-start sampling
 
-- Title: *Cold accelerated sampling with subpolynomial dimension dependence*
+- Title: *Cold-start sampling with square-root condition-number dependence*
 - File: `manuscripts/cold-start.pdf`
-- Length: 73 pages
-- Scope: cold-start sampling with an every-execution query cap; at most one exact proximal initialization query, or gradients only with the stated supplied near-center point
-- SHA-256: `c974af85a6b7e9f7a8f9379f6a023c8f9c29f4ea95dcea4c32b4dfa85ee95768`
+- Length: 82 pages
+- Scope: proposed every-execution $C_{\nu,\varepsilon}\sqrt{\kappa}\,d^\nu$ bound for forward KL error $\varepsilon$, with a known minimizer and supplied Hessian bounds. Counts only original gradients, with no restriction relating $d$ and $\kappa$.
+- SHA-256: `e7e0b8a3c4560c5219a45638f38d1e022fd6463b3864d11e8791c0d900a0a458`
+- This is the manuscript being formalized; the repository does not yet include a complete cold-start Lean formalization.
 
 ## Warm-start sampling
 
@@ -23,7 +24,7 @@ This repository contains two research manuscripts in PDF format and the warm-sta
 
 The manuscripts identify adapted analytic results and proofs from OpenAI's *Subpolynomial query complexity for well-conditioned log-concave sampling*, September 26, 2026. The source is pinned to [the manuscript and its sources at commit adc7f1241b42e322a6451854ab7e4b4c146bf78a](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Subpolynomial-query-complexity-for-well-conditioned-log-concave-sampling-September-26-2026).
 
-Both PDFs retain source citations and adaptation/license notices. The cold-start manuscript retains its original statement-level correspondence appendix. The revised warm-start manuscript supplies the current source correspondence and attribution in its final section; its Lean theorem map is separate. The inherited sampling Gaussian reserve, conditional-mean machinery, recursive evaluation, Gaussian absorption, and conditional-descent construction are credited separately from the manuscript-specific developments. Earlier numerical, accelerated-sampling, and hypocoercivity references are retained and identified in the bibliographies.
+The revised cold-start PDF identifies its analytic and algorithmic sources in “Sources and scope of the argument” and the references on page 82. The revised warm-start manuscript supplies the current source correspondence and attribution in its final section; its Lean theorem map is separate. The inherited sampling Gaussian reserve, conditional-mean machinery, recursive evaluation, Gaussian absorption, and conditional-descent construction are credited separately from the manuscript-specific developments. Earlier numerical, accelerated-sampling, and hypocoercivity references are retained and identified in the bibliographies.
 
 OpenAI is the immediate source of the adapted statements and proofs, not necessarily the original source of every standard ingredient. Adapted material is reused under the [Apache License 2.0](LICENSE). No endorsement by OpenAI is implied.
 
