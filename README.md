@@ -6,17 +6,27 @@ Research drafts on accelerated log-concave sampling, with separate Lean formaliz
 
 **Preliminary status.** These are initial drafts. Our understanding of the arguments and their presentation is still developing, and improved explanations and exposition are forthcoming. Corrections, questions, and suggestions are welcome.
 
-## Manuscripts
+## 1. Cold-start sampling
 
-### 1. Cold start: Accelerated cold-start sampling by Gaussian observations
+*Accelerated cold-start sampling by Gaussian observations, Version 13*
 
-[Manuscript (Version 13)](manuscripts/cold-start.pdf) · [Lean formalization](lean/cold-start-v13/README.md)
+### Manuscript
+
+[Read the PDF](manuscripts/cold-start.pdf)
 
 For a differentiable strongly convex target with Lipschitz gradient, supplied curvature bounds, and a known minimizer, Version 13 attains total variation error at most $\varepsilon$ for $d\ge 1$ and $0<\varepsilon\le 1/4$. Every execution uses at most $C\sqrt{\kappa}\exp(C\sqrt{\log u\,\log\log u})$ gradient queries, with $u=\max\{d,\varepsilon^{-1},16\}$, and $O(d)$ times that many additional exact-real operations. There is no restriction relating $\kappa$ and $d$.
 
-The Lean certificate is [`ColdStartV13.V0808GainChronologicalClosed.actual`](lean/cold-start-v13/ColdStartV13/V0808GainChronologicalClosed.lean). The older forward-KL draft remains in the [v0.2.0 release](https://github.com/jianfenglu/accelerated-logconcave-sampling/releases/tag/v0.2.0) and is not the theorem certified here.
+### Lean formalization
 
-### 2. Warm-start sampling with square-root condition-number dependence
+[Lean source and build instructions](lean/cold-start-v13/README.md)
+
+The Lean certificate is [`ColdStartV13.V0808GainChronologicalClosed.actual`](lean/cold-start-v13/ColdStartV13/V0808GainChronologicalClosed.lean). This formalizes Theorem 1 in the exact-real oracle model. The older forward-KL draft remains in the [v0.2.0 release](https://github.com/jianfenglu/accelerated-logconcave-sampling/releases/tag/v0.2.0) and is not the theorem certified here.
+
+## 2. Warm-start sampling
+
+*Warm-start sampling with square-root condition-number dependence*
+
+### Manuscript
 
 [Read the PDF](manuscripts/warm-start.pdf)
 
@@ -26,7 +36,9 @@ The warm input is supplied, and its preparation is not counted. This warm-start 
 
 The revised manuscript has 46 pages. It uses a Gaussian conditional probability flow with retained momentum, a kinetic heat cycle, recursive conditional-mean evaluation and simultaneous affine iteration.
 
-### Warm-start Lean formalization
+### Lean formalization
+
+[Lean source and build instructions](lean/warm-start/README.md)
 
 The accompanying [Lean source](lean/warm-start/README.md) formalizes Theorem 1.1 and Corollary 1.2 of the revised warm-start manuscript. See the [theorem correspondence](lean/warm-start/CORRESPONDENCE.md) for exact scope and [build instructions](lean/warm-start/README.md#toolchain-and-build) for the pinned Lean 4.34.1 and mathlib versions. Theorem 1.3 is not included in the formalization. This is a probability/oracle-model formalization, not an extracted numerical sampler.
 
