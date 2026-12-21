@@ -60,7 +60,7 @@ The manuscripts retain their citations and attribution for earlier work. In part
 
 - Fan Chen, Department of Electrical Engineering and Computer Science, MIT. Email: [fanchen@mit.edu](mailto:fanchen@mit.edu).
 - Sinho Chewi, Department of Statistics and Data Science, Yale University. Email: [sinho.chewi@yale.edu](mailto:sinho.chewi@yale.edu).
-- Yunbum Kook, University of Michigan. Email: [ybkook@umich.edu](mailto:ybkook@umich.edu).
+- Yunbum Kook, Computer Science and Engineering, University of Michigan. Email: [ybkook@umich.edu](mailto:ybkook@umich.edu).
 - Jianfeng Lu, Department of Mathematics, Duke University. Email: [jianfeng@math.duke.edu](mailto:jianfeng@math.duke.edu).
 - Yinchen Luo, Department of Mathematics, Duke University. Email: [yinchen.luo@duke.edu](mailto:yinchen.luo@duke.edu).
 - Matthew S. Zhang, Department of Mathematics, MIT. Email: [shuns436@mit.edu](mailto:shuns436@mit.edu).
