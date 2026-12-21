@@ -1,0 +1,8 @@
+# Paste this stanza into the downstream lakefile.toml. It is not a
+# standalone package and inherits the downstream pinned mathlib dependency.
+[[lean_lib]]
+name = "SamplinglibGibbs"
+srcDir = "vendor/samplinglib-gibbs"
+roots = ["SamplinglibGibbs", "AutoSamplingTheory"]
+globs = ["SamplinglibGibbs", "AutoSamplingTheory.+"]
+moreLeanArgs = ["-DautoImplicit=true", "-DwarningAsError=true", "-Dlinter.unusedSectionVars=false", "-Dlinter.style.haveILetI=false"]

@@ -1,0 +1,19 @@
+--- a/ConvexAnalysis/FenchelMoreau.lean
++++ b/ConvexAnalysis/FenchelMoreau.lean
+@@ -2,6 +2,7 @@
+ Copyright (c) 2026 Harald Schilly. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Harald Schilly, Claude Opus 5.5
++Local change: use the Lean/Mathlib 4.34-era name for finite-dimensional completeness.
+ -/
+ module
+ 
+@@ -276,7 +277,7 @@
+ theorem fenchelConjugate_fenchelConjugate_coe_of_finiteDimensional [FiniteDimensional ℝ H]
+     {f : H → ℝ} (hf : ConvexOn ℝ univ f) :
+     fenchelConjugate (fenchelConjugate fun x ↦ (f x : EReal)) = fun x ↦ (f x : EReal) :=
+-  haveI : CompleteSpace H := FiniteDimensional.completeSpace ℝ H
++  haveI : CompleteSpace H := FiniteDimensional.complete ℝ H
+   fenchelConjugate_fenchelConjugate_coe hf hf.locallyLipschitz.continuous.lowerSemicontinuous
+ 
+ /-- A closed convex set is the intersection of the half-spaces `{x | ⟪x, u⟫ ≤ σ_C u}`

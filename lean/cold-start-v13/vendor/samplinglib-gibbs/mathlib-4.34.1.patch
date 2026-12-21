@@ -1,0 +1,176 @@
+--- a/AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/LaplacianProduct.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/LaplacianProduct.lean
+@@ -1,8 +1,11 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import Mathlib.Analysis.InnerProductSpace.Laplacian
+ import Mathlib.Analysis.Calculus.Gradient.Basic
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Analysis.Calculus.FDeriv.Mul
+-import Mathlib.Tactic
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.NormNum
+ 
+ /-!
+ The real Laplacian product rule with only local C2 regularity.
+--- a/AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/GradientAlgebra.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/GradientAlgebra.lean
+@@ -1,8 +1,10 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.Gradient
+ import Mathlib.Analysis.Calculus.Deriv.Inv
+ import Mathlib.Analysis.Calculus.FDeriv.Comp
+ import Mathlib.Analysis.Calculus.FDeriv.Mul
+-import Mathlib.Tactic
++import Mathlib.Tactic.FunProp
+ 
+ /-!
+ # Algebra and scalar chain rules for gradients
+--- a/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactPoissonSmoothGraph.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactPoissonSmoothGraph.lean
+@@ -1,3 +1,5 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactWeakPoissonSobolev
+ import AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.LaplacianProduct
+ import AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.GradientAlgebra
+@@ -53,7 +55,8 @@
+     have hC0 : 0 ≤ C := (norm_nonneg (g 0)).trans (hC 0)
+     have hgl : ‖gl‖ ≤ C := by
+       change ‖gc.memLp_top.toLp g (μ := volume)‖ ≤ C
+-      rw [Lp.norm_toLp (μ := (volume : Measure E)) g gc.memLp_top]
++      rw [Lp.norm_toLp (μ := (volume : Measure E)) g gc.memLp_top,
++        eLpNorm_exponent_top (f := g) (μ := (volume : Measure E)) hg.1.continuous.aestronglyMeasurable]
+       exact (ENNReal.toReal_mono (by finiteness)
+         (eLpNormEssSup_le_of_ae_bound (Filter.Eventually.of_forall hC))).trans_eq
+         (ENNReal.toReal_ofReal hC0)
+--- a/AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/CarreDuChamp.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/CarreDuChamp.lean
+@@ -1,5 +1,7 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import Mathlib.Algebra.Module.LinearMap.Basic
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.MeasureTheory.Integral.Bochner.Basic
+ import Mathlib.Topology.Instances.NNReal.Lemmas
+ import Mathlib.Tactic.Ring
+--- a/AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/WeakGenerator.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/WeakGenerator.lean
+@@ -1,4 +1,6 @@
+-import AutoSamplingTheory.Probability
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
++import Mathlib.MeasureTheory.Integral.Bochner.Basic
+ import Mathlib.Analysis.Calculus.MeanValue
+ 
+ /-!
+@@ -104,9 +106,13 @@
+       HasDerivAt (fun s => ∫ x, φ x ∂ρ s)
+         ((∫ ω, sampleDrift ω ∂P) +
+           (σ ^ 2 / 2) * (∫ ω, sampleDiffusion ω ∂P)) s0 :=
+-    AutoSamplingTheory.lawIntegralHasDerivAtOfMeasureMapEqAndSample
+-      (P := P) (X := X) (ρ := ρ) (φ := φ)
+-      hρ hX hφ hderiv
++    by
++      have heq : (fun s => ∫ x, φ x ∂ρ s) = fun s => ∫ ω, φ (X s ω) ∂P := by
++        funext s
++        rw [hρ s]
++        exact integral_map (hX s) (by simpa only [hρ s] using hφ s)
++      rw [heq]
++      exact hderiv
+   simpa [hDrift, hDiffusion] using hbase
+ 
+ end WeakGenerator
+--- a/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactWeightedPoissonCoercivity.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactWeightedPoissonCoercivity.lean
+@@ -1,3 +1,5 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactPoissonSmoothGraph
+ import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+ import AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedBochner
+@@ -35,10 +37,10 @@
+     ‖hfμ.toLp f‖ ≤ (c ^ ((1 / (2 : ℝ≥0∞)).toReal)).toReal * ‖hfν.toLp f‖ := by
+   rw [Lp.norm_toLp (μ := μ), Lp.norm_toLp (μ := ν)]
+   have he : eLpNorm f 2 μ ≤ c ^ ((1 / (2 : ℝ≥0∞)).toReal) * eLpNorm f 2 ν := by
+-    rw [← eLpNorm_restrict_eq_of_support_subset hs]
++    rw [← eLpNorm_restrict_eq_of_support_subset hfμ.aestronglyMeasurable hs]
+     exact eLpNorm_le_of_measure_le_smul hdom
+   have ht : c ^ ((1 / (2 : ℝ≥0∞)).toReal) * eLpNorm f 2 ν ≠ ∞ :=
+-    ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg hc) hfν.2.ne
++    ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg hc) hfν.eLpNorm_lt_top.ne
+   simpa only [ENNReal.toReal_mul] using ENNReal.toReal_mono ht he
+ 
+ private theorem compact_convergence (μ ν : Measure E) (K : Set E)
+@@ -134,7 +136,7 @@
+   rw [Lp.norm_toLp (μ := μ),Lp.norm_toLp (μ := μ)]
+   have he : eLpNorm (fun x => inner ℝ (gradient W x) (G x)) 2 μ ≤
+       ENNReal.ofReal M * eLpNorm G 2 μ := by
+-    apply eLpNorm_le_mul_eLpNorm_of_ae_le_mul
++    apply eLpNorm_le_mul_eLpNorm_of_ae_le_mul hA.aestronglyMeasurable
+     filter_upwards [] with x
+     by_cases hx : x ∈ K
+     · exact (norm_inner_le_norm _ _).trans
+@@ -142,7 +144,7 @@
+     · have hz : G x = 0 := by by_contra hn; exact hx (hs hn)
+       simp [hz]
+   have ht : ENNReal.ofReal M * eLpNorm G 2 μ ≠ (∞ : ℝ≥0∞) :=
+-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hG.2.ne
++    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hG.eLpNorm_lt_top.ne
+   simpa only [ENNReal.toReal_mul,ENNReal.toReal_ofReal hM] using ENNReal.toReal_mono ht he
+ 
+ private theorem drift_convergence (μ : Measure E) (W : E → ℝ) (hW : ContDiff ℝ 2 W)
+--- a/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/OrdinaryWeakResolvent.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/OrdinaryWeakResolvent.lean
+@@ -1,3 +1,5 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ /- Actual ordinary distribution equation of the same weighted weak resolvent.
+ The conclusion is tested against compact C2 functions; no classical Laplacian
+ of the arbitrary L2 representative or H2/domain-core certificate is assumed. -/
+@@ -168,8 +170,6 @@
+     have hB := lp_inner_continuous_local_l2 W hW.continuous hI (D.closure u) (gradient W) hgrad K hK
+     refine ⟨hU,hG,?_⟩
+     convert ((hU.const_smul ε).add hB).sub hF using 1
+-    funext x
+-    rfl
+   have hr2 : LocallyIntegrable (fun x => ‖r x‖^2) := by
+     rw [locallyIntegrable_iff]
+     intro K hK
+@@ -185,8 +185,6 @@
+     simpa only [real_inner_comm] using locally_integrable_inner _ _ hGL hgrad
+   have hrLoc : LocallyIntegrable r := by
+     convert ((huL.smul ε).add hBLoc).sub hfL using 1
+-    funext x
+-    rfl
+   refine ⟨u,hu,huL,hGL,hderiv,hr2,hlocal,?_⟩
+   intro φ hφ hc
+   have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by norm_num)
+@@ -223,7 +221,7 @@
+       ε * ((u : Lp ℝ 2 μ) x * φ x) + φ x * inner ℝ (gradient W x) (D.closure u x) - f x * φ x) := by
+       funext x; dsimp [r]; ring
+     have hsum : Integrable (fun x => ε * ((u : Lp ℝ 2 μ) x * φ x) + φ x * inner ℝ (gradient W x) (D.closure u x)) := by
+-      convert (hUi.const_mul ε).add hBi using 1 <;> rfl
++      convert (hUi.const_mul ε).add hBi using 1
+     have hsumEq : (∫ x, ε * ((u : Lp ℝ 2 μ) x * φ x) + φ x * inner ℝ (gradient W x) (D.closure u x)) =
+         ε * (∫ x, (u : Lp ℝ 2 μ) x * φ x) + ∫ x, φ x * inner ℝ (gradient W x) (D.closure u x) := by
+       calc
+--- a/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/LocalizedWeakResolvent.lean
++++ b/AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/LocalizedWeakResolvent.lean
+@@ -1,3 +1,5 @@
++/- Compatibility adaptation for Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
++   Upstream: Samplinglib 9af99ffa3ff281d016cd5ecac34ba4512ec144dd; see README.upstream.md and mathlib-4.34.1.patch. -/
+ import AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.OrdinaryWeakResolvent
+ import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+ 
+@@ -431,7 +433,7 @@
+   have hm := cutoff_rhs_memLp u r G hl χ hχ hc
+   dsimp only
+   refine ⟨hm.1, ?_, hm.2, hs.1,hs.2.1,hs.2.2, ?_, ?_⟩
+-  · convert hG.add hU using 1 <;> rfl
++  · convert hG.add hU using 1
+   · intro ψ hψ hψc a
+     exact cutoff_weak_gradient u G hd χ ψ (hχ.of_le (by norm_num)) hc hψ hψc a
+   · intro φ hφ hφc

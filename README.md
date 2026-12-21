@@ -1,6 +1,6 @@
 # Accelerated Logconcave Sampling
 
-Research drafts on accelerated log-concave sampling, with a Lean formalization of the warm-start results.
+Research drafts on accelerated log-concave sampling, with separate Lean formalizations for cold and warm starts.
 
 **The manuscript content is AI-generated.** These initial drafts combine OpenAI’s released work with our existing ongoing research and ideas; improved understanding and exposition are in preparation.
 
@@ -8,13 +8,13 @@ Research drafts on accelerated log-concave sampling, with a Lean formalization o
 
 ## Manuscripts
 
-### 1. Cold-start sampling with square-root condition-number dependence
+### 1. Cold start: Accelerated cold-start sampling by Gaussian observations
 
-[Read the PDF](manuscripts/cold-start.pdf)
+[Manuscript (Version 13)](manuscripts/cold-start.pdf) · [Lean formalization](lean/cold-start-v13/README.md)
 
-The revised 82-page manuscript proposes an every-execution bound of $C_{\nu,\varepsilon}\sqrt{\kappa}\,d^\nu$ original-gradient queries for forward KL error at most $\varepsilon$. It applies to $C^2$ strongly convex potentials with supplied positive lower and upper Hessian bounds and a known minimizer. For each fixed $0<\nu<1$ and $0<\varepsilon\le 1/4$, the bound is uniform in dimension $d$ and condition number $\kappa$, with no relation required between them.
+For a differentiable strongly convex target with Lipschitz gradient, supplied curvature bounds, and a known minimizer, Version 13 attains total variation error at most $\varepsilon$ for $d\ge 1$ and $0<\varepsilon\le 1/4$. Every execution uses at most $C\sqrt{\kappa}\exp(C\sqrt{\log u\,\log\log u})$ gradient queries, with $u=\max\{d,\varepsilon^{-1},16\}$, and $O(d)$ times that many additional exact-real operations. There is no restriction relating $\kappa$ and $d$.
 
-The algorithm starts from an isotropic Gaussian centered at the minimizer and uses only gradients in the exact-real oracle model; it does not call a proximal or Hessian oracle. Section 15 gives the additional cost when only an initial point is supplied. The constants may depend on accuracy and the fixed exponent. The proposed proof is under review, and its Lean formalization is in progress.
+The Lean certificate is [`ColdStartV13.V0808GainChronologicalClosed.actual`](lean/cold-start-v13/ColdStartV13/V0808GainChronologicalClosed.lean). The older forward-KL draft remains in the [v0.2.0 release](https://github.com/jianfenglu/accelerated-logconcave-sampling/releases/tag/v0.2.0) and is not the theorem certified here.
 
 ### 2. Warm-start sampling with square-root condition-number dependence
 
@@ -26,7 +26,7 @@ The warm input is supplied, and its preparation is not counted. This warm-start 
 
 The revised manuscript has 46 pages. It uses a Gaussian conditional probability flow with retained momentum, a kinetic heat cycle, recursive conditional-mean evaluation and simultaneous affine iteration.
 
-### Lean formalization
+### Warm-start Lean formalization
 
 The accompanying [Lean source](lean/warm-start/README.md) formalizes Theorem 1.1 and Corollary 1.2 of the revised warm-start manuscript. See the [theorem correspondence](lean/warm-start/CORRESPONDENCE.md) for exact scope and [build instructions](lean/warm-start/README.md#toolchain-and-build) for the pinned Lean 4.34.1 and mathlib versions. Theorem 1.3 is not included in the formalization. This is a probability/oracle-model formalization, not an extracted numerical sampler.
 
@@ -36,7 +36,7 @@ The accompanying [Lean source](lean/warm-start/README.md) formalizes Theorem 1.1
 - [Manuscripts and sources](SOURCES.md) records the PDF checksums and the sources of inherited material.
 - [SHA-256 checksums](SHA256SUMS) identify the manuscript, documentation and Lean source files.
 
-Both query bounds use exact-real computation conventions. They are not arithmetic-runtime or finite-bit complexity bounds. Fixed approximation orders and their constants should be read as stated in each manuscript; no uniform polylogarithmic inverse-accuracy guarantee is asserted.
+Both query bounds use exact-real computation conventions. The cold-start theorem also bounds modeled exact-real operations; neither theorem claims finite-bit complexity or floating-point runtime. Fixed approximation orders and their constants should be read as stated in each manuscript; no uniform polylogarithmic inverse-accuracy guarantee is asserted.
 
 ## Attribution
 

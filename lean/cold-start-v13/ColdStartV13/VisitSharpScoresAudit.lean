@@ -1,0 +1,18 @@
+import ColdStartV13.StandardAxiomAudit
+import ColdStartV13.VisitSharpMomentum
+import ColdStartV13.VisitSharpPosition
+
+/-! Audit the same-law sharp-score ingredients independently of the final
+entropy-drop argument. No accuracy conclusion is proved by this import. -/
+
+#assert_standard_axioms ColdStartV13.VisitBracketProbability.bracket_probability
+#assert_standard_axioms ColdStartV13.VisitPrecisionFirstMoment.bracket
+#assert_standard_axioms ColdStartV13.VisitPrecisionFirstMoment.joint_energy
+#assert_standard_axioms ColdStartV13.VisitSharpObservationKernel.observe_apply
+#assert_standard_axioms ColdStartV13.VisitSharpObservationKernel.bracketLaw_apply
+#assert_standard_axioms ColdStartV13.VisitSharpMomentum.mark_measurable
+#assert_standard_axioms ColdStartV13.VisitSharpMomentum.explicit_eq
+#assert_standard_axioms ColdStartV13.VisitSharpMomentum.point_energy
+#assert_standard_axioms ColdStartV13.VisitSharpMomentum.bracket_energy
+#assert_standard_axioms ColdStartV13.VisitSharpPosition.mark_measurable
+#assert_standard_axioms ColdStartV13.VisitSharpPosition.prepared_apply

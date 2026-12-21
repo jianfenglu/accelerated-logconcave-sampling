@@ -1,0 +1,12 @@
+import ColdStartV13.V0808GainChronologicalClosed
+import ColdStartV13.V0808GainNativeCommon
+
+#assert_standard_axioms ColdStartV13.V0808GainChronologicalClosed.actual
+#assert_standard_axioms ColdStartV13.V0808GainChronologicalClosed.hGain
+#assert_standard_axioms ColdStartV13.V0808GainStarHfull.actual
+#assert_standard_axioms ColdStartV13.V0808GainNativeCommon.actual
+
+#print axioms ColdStartV13.V0808GainChronologicalClosed.actual
+#print axioms ColdStartV13.V0808GainChronologicalClosed.hGain
+#print axioms ColdStartV13.V0808GainStarHfull.actual
+#print axioms ColdStartV13.V0808GainNativeCommon.actual
