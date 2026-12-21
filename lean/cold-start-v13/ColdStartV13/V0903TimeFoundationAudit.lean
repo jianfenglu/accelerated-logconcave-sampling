@@ -1,0 +1,16 @@
+import ColdStartV13.V0903ActualLengthWindow
+import ColdStartV13.V0903DiagonalFactor
+import ColdStartV13.V0903TimeObservedWeak
+import ColdStartV13.V0903TimeWindowJoint
+
+/-! Audit for the actual length-density calculus and terminal time-law
+foundations, not the final terminal projection estimate. -/
+
+#assert_standard_axioms ColdStartV13.V0903ActualLengthWindow.native_shear_average
+#assert_standard_axioms ColdStartV13.V0903DiagonalFactor.physical
+#assert_standard_axioms ColdStartV13.V0903DiagonalFactor.comap
+#assert_standard_axioms ColdStartV13.V0903PhysicalTimeFrame.original
+#assert_standard_axioms ColdStartV13.V0903TimeWindow.clock
+#assert_standard_axioms ColdStartV13.V0903TimeWindowJoint.append
+#assert_standard_axioms ColdStartV13.V0903TimeMarginalKL.actual
+#assert_standard_axioms ColdStartV13.V0903TimeObservedWeak.tested

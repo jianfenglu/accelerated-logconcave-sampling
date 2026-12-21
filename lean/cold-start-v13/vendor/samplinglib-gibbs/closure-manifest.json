@@ -1,0 +1,303 @@
+{
+  "repository": "https://github.com/DakeBU/Automization-Sampling-Optimisation-Geometry-Lib",
+  "revision": "9af99ffa3ff281d016cd5ecac34ba4512ec144dd",
+  "upstream_toolchain": "v4.33.0",
+  "downstream_toolchain": "v4.34.1",
+  "downstream_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "modules_dependency_order": [
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.ScaledClosedGraphResolvent",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/ScaledClosedGraphResolvent.lean",
+      "upstream_sha256": "fe20da633230d693a8a4c93c6524d3d6d2c9b5ff652d6d26098dd9bd0fabe9ad",
+      "vendored_sha256": "fe20da633230d693a8a4c93c6524d3d6d2c9b5ff652d6d26098dd9bd0fabe9ad",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Geometry.EuclideanSpaceCoordinates",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Geometry/EuclideanSpaceCoordinates.lean",
+      "upstream_sha256": "5e0205a46138d35b5461e64c0b22bc250cc6ea7e3c6b3342596700e41dfc344b",
+      "vendored_sha256": "5e0205a46138d35b5461e64c0b22bc250cc6ea7e3c6b3342596700e41dfc344b",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.Gradient",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/Gradient.lean",
+      "upstream_sha256": "9482edb1349892d5a8104f25080e5ce2a0b6135862a3ece6ec283a614e42920a",
+      "vendored_sha256": "9482edb1349892d5a8104f25080e5ce2a0b6135862a3ece6ec283a614e42920a",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedGradient",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedGradient.lean",
+      "upstream_sha256": "5bd3402124330f69d7875e9bbfc6eb31760b70528850ac841d1ff7c84ab72149",
+      "vendored_sha256": "5bd3402124330f69d7875e9bbfc6eb31760b70528850ac841d1ff7c84ab72149",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedGradientWeak",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedGradientWeak.lean",
+      "upstream_sha256": "229fdeede8f2517cd6125ad74c2fd7feb9454c9268e18bd72d7bae141f32aa5c",
+      "vendored_sha256": "229fdeede8f2517cd6125ad74c2fd7feb9454c9268e18bd72d7bae141f32aa5c",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedGradientDistribution",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedGradientDistribution.lean",
+      "upstream_sha256": "0e4292c24ad6b24cff053cddd8a9fb4dc24ad3b573886284cfc7bb1f5b29c6fc",
+      "vendored_sha256": "0e4292c24ad6b24cff053cddd8a9fb4dc24ad3b573886284cfc7bb1f5b29c6fc",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.ClosedGraphResolvent",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/ClosedGraphResolvent.lean",
+      "upstream_sha256": "32ed6c367cdd5f52578366b83a448f96619f362b05d05e25963c3efbf870e022",
+      "vendored_sha256": "32ed6c367cdd5f52578366b83a448f96619f362b05d05e25963c3efbf870e022",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedResolvent",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedResolvent.lean",
+      "upstream_sha256": "21108f9c99d5f944e97e3c4721d1f9e5f9e2a68afa6122916ba3a16606e1edd3",
+      "vendored_sha256": "21108f9c99d5f944e97e3c4721d1f9e5f9e2a68afa6122916ba3a16606e1edd3",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.WeakGradientZero",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/WeakGradientZero.lean",
+      "upstream_sha256": "2325c0afab2ac65bc94e117b15f984e10f0bd53a45cfa6d31ac573173e211ed3",
+      "vendored_sha256": "2325c0afab2ac65bc94e117b15f984e10f0bd53a45cfa6d31ac573173e211ed3",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.GibbsGradientKernel",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/GibbsGradientKernel.lean",
+      "upstream_sha256": "a078403a10e4a00f60f56752e487dae09ea19ee6170c5ebe045f93a811c0be9c",
+      "vendored_sha256": "a078403a10e4a00f60f56752e487dae09ea19ee6170c5ebe045f93a811c0be9c",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CenteredGibbsResolventLimit",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CenteredGibbsResolventLimit.lean",
+      "upstream_sha256": "431eae4cc29024e1dc0c6400c5dca0a9b49d3a7f320c7649b2060038e9e63a46",
+      "vendored_sha256": "431eae4cc29024e1dc0c6400c5dca0a9b49d3a7f320c7649b2060038e9e63a46",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.Cutoff",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/Cutoff.lean",
+      "upstream_sha256": "2e931c85c06a0a5ad815a396e7b9e678dc5fb0fd8bcdf6ba6ab2eabe2cde1706",
+      "vendored_sha256": "2e931c85c06a0a5ad815a396e7b9e678dc5fb0fd8bcdf6ba6ab2eabe2cde1706",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.HessianSecantOperator",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/HessianSecantOperator.lean",
+      "upstream_sha256": "5fd26bfab4df6d62c7a4cfc319a2cfb6e1a7447299930a68ef6cce162e904886",
+      "vendored_sha256": "5fd26bfab4df6d62c7a4cfc319a2cfb6e1a7447299930a68ef6cce162e904886",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactWeakPoissonSobolev",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactWeakPoissonSobolev.lean",
+      "upstream_sha256": "019f3577b1eb5ff4d7db00a484bbbf206362a1466d84c6bafbdb5e4e315c5676",
+      "vendored_sha256": "019f3577b1eb5ff4d7db00a484bbbf206362a1466d84c6bafbdb5e4e315c5676",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.LaplacianProduct",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/LaplacianProduct.lean",
+      "upstream_sha256": "3b2adbd92ae7484ca2599dcb00bb9332260ee942bd014f8ecc3ff189b96c6d1e",
+      "vendored_sha256": "ef085de512e4048eeedcd8f58a9bb7343acd592937a9a9dee780459d61303001",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.GradientAlgebra",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/GradientAlgebra.lean",
+      "upstream_sha256": "b250cbeadefcde5ee883796a6755967a0cfbf791abc13ba680bd4b6e741d572c",
+      "vendored_sha256": "0a96d28214f134418d9537aa17eef1ee5d9fc99846d8ad4656b8fd3949df0fb3",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactPoissonSmoothGraph",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactPoissonSmoothGraph.lean",
+      "upstream_sha256": "7d1a3bc386fe244520126512b949d228fdec63e314e316184b6ea86b92349b02",
+      "vendored_sha256": "55b09b23299299c0985fbcc0d673675fa5d8a2580633aef8602818b112a46376",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.Generator",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/Generator.lean",
+      "upstream_sha256": "df610c1f449ea94cc34a45104c899475a8b32773d4eda4b0fa1f8b617551bbb2",
+      "vendored_sha256": "df610c1f449ea94cc34a45104c899475a8b32773d4eda4b0fa1f8b617551bbb2",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.StochasticProcesses.CarreDuChamp",
+      "path": "AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/CarreDuChamp.lean",
+      "upstream_sha256": "fd9a27a0fe722882825c6e70677a4132279e89b5599bce4721a9df68e66f7338",
+      "vendored_sha256": "14efdc5c208fc9b3a1ecc01064bd230f26ca4a4f53429974e76451d41e7e4820",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.LineDeriv",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/LineDeriv.lean",
+      "upstream_sha256": "78f3a1957cd59b4bc667da30fa60233816ee4b0a9c240ef92e70b29709dac84a",
+      "vendored_sha256": "78f3a1957cd59b4bc667da30fa60233816ee4b0a9c240ef92e70b29709dac84a",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.Divergence",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/Divergence.lean",
+      "upstream_sha256": "c142b570d3bcdf6fc7da51ad3c10cac2fd1a4bc85911b9dde54ab05b2a30f87e",
+      "vendored_sha256": "c142b570d3bcdf6fc7da51ad3c10cac2fd1a4bc85911b9dde54ab05b2a30f87e",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Analysis.Calculus.Laplacian",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Analysis/Calculus/Laplacian.lean",
+      "upstream_sha256": "acef6224e76c715444d44ed7d07f4d159226c739b01cff781c15eb81ce1b8572",
+      "vendored_sha256": "acef6224e76c715444d44ed7d07f4d159226c739b01cff781c15eb81ce1b8572",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.StochasticProcesses.Langevin",
+      "path": "AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/Langevin.lean",
+      "upstream_sha256": "09cf0a4cb005a9db58eef0f0fd279c894359830837d46be5c26b230b55d96337",
+      "vendored_sha256": "09cf0a4cb005a9db58eef0f0fd279c894359830837d46be5c26b230b55d96337",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.StochasticProcesses.WeakGenerator",
+      "path": "AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/WeakGenerator.lean",
+      "upstream_sha256": "7b858ab4ac1db5a1ed35de4c9c98b381b9e2f99b4b43097ab902193cc6671e8e",
+      "vendored_sha256": "ce831bb157fc024acbd22e95fd3807a4170750dbd22ac2c4f7798978e98030e2",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Measure.RadonNikodym",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Measure/RadonNikodym.lean",
+      "upstream_sha256": "12146654d4036bf8601a48786572d11fe46b69a4d84ab5a61c1aa25cc0848317",
+      "vendored_sha256": "12146654d4036bf8601a48786572d11fe46b69a4d84ab5a61c1aa25cc0848317",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Measure.Gibbs",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Measure/Gibbs.lean",
+      "upstream_sha256": "5e6e468e59dad18369d4589c5c0cf7b10999e23e2cb89d7920ae5d1f43c94004",
+      "vendored_sha256": "5e6e468e59dad18369d4589c5c0cf7b10999e23e2cb89d7920ae5d1f43c94004",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.Measure.GibbsIntegral",
+      "path": "AutoSamplingTheory/TechnicalLemmas/Measure/GibbsIntegral.lean",
+      "upstream_sha256": "dc95daa49344ebbaf42c3b18579139aa3cb60fddc6d7f8a7c2d28a5509566825",
+      "vendored_sha256": "dc95daa49344ebbaf42c3b18579139aa3cb60fddc6d7f8a7c2d28a5509566825",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.StochasticProcesses.LangevinGenerator",
+      "path": "AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/LangevinGenerator.lean",
+      "upstream_sha256": "705513829df2fab4d8bcf7bdca60cf29474e2645f7132603473c3aa609200b2e",
+      "vendored_sha256": "705513829df2fab4d8bcf7bdca60cf29474e2645f7132603473c3aa609200b2e",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.StochasticProcesses.LangevinCarreDuChamp",
+      "path": "AutoSamplingTheory/TechnicalLemmas/StochasticProcesses/LangevinCarreDuChamp.lean",
+      "upstream_sha256": "e1fa7f4d65bb26d2c871593efc80757148e25394c512a672f1694ba77d6252f1",
+      "vendored_sha256": "e1fa7f4d65bb26d2c871593efc80757148e25394c512a672f1694ba77d6252f1",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedBochner",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedBochner.lean",
+      "upstream_sha256": "39b11508ddb3026e3033274a844708fd243621f460c81cc738065754b1364e9c",
+      "vendored_sha256": "39b11508ddb3026e3033274a844708fd243621f460c81cc738065754b1364e9c",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactWeightedPoissonCoercivity",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactWeightedPoissonCoercivity.lean",
+      "upstream_sha256": "9a603e57b54ac5641de3eef0ee4af57d5520a3914bbfe10e2ab499d913c694f6",
+      "vendored_sha256": "96db34382c8b43ab9bf3871800edb2de13d3c55384e11cd8779c3169c1ee48dd",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CompactC1GradientDomain",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CompactC1GradientDomain.lean",
+      "upstream_sha256": "dd6234dfec6d2dfb351d1ad45c3fcc0eb111e1c18038ebc4c6ab48035033a2f7",
+      "vendored_sha256": "dd6234dfec6d2dfb351d1ad45c3fcc0eb111e1c18038ebc4c6ab48035033a2f7",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedResolventC1",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedResolventC1.lean",
+      "upstream_sha256": "eeff8088dcf213d810af207340365b1bfec7e88398a9b711132a857c24beada5",
+      "vendored_sha256": "eeff8088dcf213d810af207340365b1bfec7e88398a9b711132a857c24beada5",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedLocalL2",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedLocalL2.lean",
+      "upstream_sha256": "a61421bdad21ef0ebf65dce11738f20146a7f53107ad6c355e31f7f973c14bb8",
+      "vendored_sha256": "a61421bdad21ef0ebf65dce11738f20146a7f53107ad6c355e31f7f973c14bb8",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.OrdinaryWeakResolvent",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/OrdinaryWeakResolvent.lean",
+      "upstream_sha256": "0da6980d11a96f441f6cb2e1bd69f8b860c496885cf28a9d44b8e0819f66c334",
+      "vendored_sha256": "32699b8dcd6ed8f95efbc9e52ddd6fcfbdc5365b4abbbb960320f5014f168edf",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.LocalizedWeakResolvent",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/LocalizedWeakResolvent.lean",
+      "upstream_sha256": "5fb157f3bfd725cddd571178f52cd244b4949386a2db6dd6e41efbde835e7c8d",
+      "vendored_sha256": "6e38c5c0d187fe4bfe7caae8a0dbaa2a0f474b24da03b0c660af4d4bb15e3047",
+      "modified": true
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.GlobalWeightedResolventCoercivity",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/GlobalWeightedResolventCoercivity.lean",
+      "upstream_sha256": "3d95dae993c65f225c68650a4842207ce2440c64679862a8d10e57e20c4494a8",
+      "vendored_sha256": "3d95dae993c65f225c68650a4842207ce2440c64679862a8d10e57e20c4494a8",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.CenteredDomainPoincare",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/CenteredDomainPoincare.lean",
+      "upstream_sha256": "ff8c4ce3a3d62ed92243f772d7c6dc55b0e2e00b66c936ae079bf8bef6e28134",
+      "vendored_sha256": "ff8c4ce3a3d62ed92243f772d7c6dc55b0e2e00b66c936ae079bf8bef6e28134",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.WeightedC1GradientDomain",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/WeightedC1GradientDomain.lean",
+      "upstream_sha256": "c22f94f2542190fb22c76c00612ba50b59c096290bc373d86a6884230bfea496",
+      "vendored_sha256": "c22f94f2542190fb22c76c00612ba50b59c096290bc373d86a6884230bfea496",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.Poincare",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/Poincare.lean",
+      "upstream_sha256": "e1a01d38ce2c418273d805cc7ade34ba1ec4114b647d6e787a6f5bd6ddb27af3",
+      "vendored_sha256": "e1a01d38ce2c418273d805cc7ade34ba1ec4114b647d6e787a6f5bd6ddb27af3",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.GibbsC1Poincare",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/GibbsC1Poincare.lean",
+      "upstream_sha256": "390e456ba2aac407fb9c95ae5622ad5b24625cf9a8dd5accb5b9c23827607397",
+      "vendored_sha256": "390e456ba2aac407fb9c95ae5622ad5b24625cf9a8dd5accb5b9c23827607397",
+      "modified": false
+    },
+    {
+      "module": "AutoSamplingTheory.TechnicalLemmas.FunctionalInequalities.GibbsLinearCovarianceUpper",
+      "path": "AutoSamplingTheory/TechnicalLemmas/FunctionalInequalities/GibbsLinearCovarianceUpper.lean",
+      "upstream_sha256": "2ee3ea7afbedde94d75b1056226baaf6171f330b582949b89a8ccbff90b915f2",
+      "vendored_sha256": "2ee3ea7afbedde94d75b1056226baaf6171f330b582949b89a8ccbff90b915f2",
+      "modified": false
+    }
+  ]
+}

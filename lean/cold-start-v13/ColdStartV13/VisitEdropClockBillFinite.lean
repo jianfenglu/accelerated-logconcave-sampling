@@ -1,0 +1,4 @@
+import ColdStartV13.VisitEdropClockBudgetFinite
+import ColdStartV13.VisitEdropClockPriceFinite
+
+#print axioms ColdStartV13.VisitEdropClockBillFinite.price_finite

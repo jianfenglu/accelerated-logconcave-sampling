@@ -1,0 +1,12 @@
+import ColdStartV13.StandardAxiomAudit
+import ColdStartV13.V0704ScheduledPhysical
+
+/-! Strict physical-only audit, so the pointwise native phase bound can
+be validated independently of the terminal decoder dependency closure. -/
+
+#assert_standard_axioms ColdStartV13.VisitGaussianOffTreeReturnRMS.bank
+#assert_standard_axioms ColdStartV13.VisitGaussianV0704Step70LiteralLeafPrice.actual
+#assert_standard_axioms ColdStartV13.VisitGaussianV0704Step72WeightedSameTape.actual
+#assert_standard_axioms ColdStartV13.VisitGaussianV0704Step74NativeImpulseRMS.actual
+#assert_standard_axioms ColdStartV13.V0704CanonicalPhysical.fixed_input
+#assert_standard_axioms ColdStartV13.V0704ScheduledPhysical.actual

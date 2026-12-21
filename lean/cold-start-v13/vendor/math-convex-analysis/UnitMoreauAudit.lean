@@ -1,0 +1,12 @@
+import ColdStartV13.MoreauFallback
+
+#print axioms ConvexAnalysis.ConvexFun.hasGradientAt_moreauEnvelope
+#print axioms ConvexAnalysis.ConvexFun.lipschitzWith_gradient_moreauEnvelope
+#print axioms ConvexAnalysis.ConvexFun.isProxAt_prox
+
+#print axioms ColdStartV13.MoreauCurvature.strongConvexOn_envelope
+#print axioms ColdStartV13.MoreauFallback.unit_gradient
+#print axioms ColdStartV13.MoreauFallback.unit_gradient_lipschitz
+#print axioms ColdStartV13.MoreauFallback.unit_moreau_finite
+#print axioms ColdStartV13.MoreauFallback.unit_prox_minimizes
+#print axioms ColdStartV13.MoreauFallback.unit_moreau_fallback_curvature
